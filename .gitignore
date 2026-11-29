@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# tajné hodnoty jen lokálně
+.env
+.env*.local
+
+.DS_Store
+npm-debug.log*
+.vercel
+*.pem
