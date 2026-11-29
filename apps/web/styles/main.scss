@@ -1,0 +1,3 @@
+// Hlavní soubor stylů. Sem se postupně importují naše vlastní části (reset, tlačítka, formuláře…).
+// Relativní cesta, protože Turbopack v monorepu nenajde vnitřní importy Bootstrapu přes "bootstrap/scss/…".
+@import "../../../node_modules/bootstrap/scss/bootstrap";
