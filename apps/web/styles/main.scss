@@ -1,3 +1,47 @@
-// Hlavní soubor stylů. Sem se postupně importují naše vlastní části (reset, tlačítka, formuláře…).
-// Relativní cesta, protože Turbopack v monorepu nenajde vnitřní importy Bootstrapu přes "bootstrap/scss/…".
+// =========================================================
+// * Volt React Dashboard
+// =========================================================
+
+// * Product Page: https://themesberg.com/product/dashboard/volt-react
+// * Copyright 2021 Themesberg (https://www.themesberg.com)
+// * Official Repository: https://github.com/themesberg/volt-react-dashboard
+// * License: MIT License (https://themesberg.com/licensing)
+
+// * Designed and coded by https://themesberg.com
+
+// =========================================================
+
+// * The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. Please contact us to request a removal.
+
+// Hlavní soubor stylů: jen importy, na pořadí záleží.
+// Relativní cesta k Bootstrapu, protože Turbopack v monorepu nenajde jeho vnitřní importy přes "bootstrap/scss/…".
+
+// 1. Funkce Bootstrapu, aby je mohly použít moje proměnné
+@import "../../../node_modules/bootstrap/scss/functions";
+
+// 2. Moje proměnné, přepíšou výchozí hodnoty Bootstrapu
+@import "variables";
+
+// 3. Celý Bootstrap s mími proměnnými
 @import "../../../node_modules/bootstrap/scss/bootstrap";
+
+// 4. Moje mixiny, základ a pomocné třídy
+@import "mixins";
+@import "reset";
+@import "utilities";
+
+// 5. Komponenty
+@import "components/typography";
+@import "components/buttons";
+@import "components/forms";
+@import "components/cards";
+@import "components/tables";
+@import "components/nav";
+@import "components/dropdown";
+@import "components/badge";
+@import "components/alerts";
+@import "components/modal";
+@import "components/list-group";
+@import "components/pagination";
+@import "components/breadcrumb";
+@import "components/avatars";

@@ -1,0 +1,12 @@
+// Upozornění. Převzato z Volt (Themesberg, MIT), viz docs/THIRD_PARTY_LICENSES.md.
+
+.alert-heading{
+    font-weight: $font-weight-bold;
+}
+
+.alert-icon{
+    margin-bottom: .5rem;
+    span{
+        font-size: $alert-icon-font-size;
+    }
+}

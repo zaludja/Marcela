@@ -1,0 +1,19 @@
+// Stránkování. Převzato z Volt (Themesberg, MIT), viz docs/THIRD_PARTY_LICENSES.md.
+
+/**
+ * = Paginations
+ */
+ .circle-pagination{
+    .page-link,
+    span{
+        @include display-flex();
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        @include border-radius($circle-radius);
+    }
+}
+
+
