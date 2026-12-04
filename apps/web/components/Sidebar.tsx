@@ -9,7 +9,6 @@ type MenuLink = { title: string; href: string; icon: string };
 
 // Položky menu. Nová stránka v menu = nový řádek tady.
 const MAIN_LINKS: MenuLink[] = [
-  { title: "Přehled", href: "/", icon: "speedometer2" },
   { title: "Zařízení", href: "/devices", icon: "phone" },
   { title: "Moje výpůjčky", href: "/my-borrowings", icon: "journal-bookmark" },
   { title: "Žádosti o nákup", href: "/purchase-requests", icon: "bag-plus" },
@@ -21,9 +20,9 @@ const ADMIN_LINKS: MenuLink[] = [
   { title: "Žádosti", href: "/admin/purchase-requests", icon: "inbox" },
 ];
 
-// Aktivní je i podstránka (např. /devices/5 zvýrazní Zařízení), jen "/" musí sedět přesně.
+// Aktivní je i podstránka (např. /devices/5 zvýrazní Zařízení).
 const isActive = (pathname: string, href: string) =>
-  href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+  pathname === href || pathname.startsWith(`${href}/`);
 
 export default function Sidebar() {
   const pathname = usePathname();
@@ -48,10 +47,11 @@ export default function Sidebar() {
       );
     });
 
+  // Nadpis s logem vede na Přehled (/), samostatnou položku v menu Přehled nemá.
   const brand = (
-    <Link href="/" className="sidebar-brand d-flex align-items-center text-white text-decoration-none">
-      <Image src="/brand/logo.svg" alt="" width={20} height={34} className="me-2" />
-      <span className="fw-bold">Půjčovna zařízení</span>
+    <Link href="/"className="sidebar-brand d-flex align-items-center text-white text-decoration-none">
+      <Image src="/brand/logo.svg" alt="" width={28} height={40} className="me-2" />
+      <span className="fs-5 fw-bold">Půjčovna zařízení</span>
     </Link>
   );
 
