@@ -1,0 +1,83 @@
+// Postranní menu a odsazení obsahu vedle něj. Převzato z Volt (Themesberg, MIT), viz docs/THIRD_PARTY_LICENSES.md.
+// Z Voltu jsem vynechal zúžené menu, rozbalovací skupiny a kartu uživatele.
+
+@use "sass:color";
+
+.sidebar {
+	display: block;
+	position: fixed;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	z-index: 100;
+	max-height: 100%;
+	overflow-y: auto;
+	width: 100%;
+
+	@include media-breakpoint-up(md) {
+		max-width: 260px;
+	}
+
+	.nav {
+		white-space: nowrap;
+	}
+
+	.nav-item {
+		border: $border-width solid transparent;
+		margin-bottom: .2rem;
+
+		&.active > .nav-link {
+			color: $light;
+			background-color: #2e3650;
+			border: $border-width solid color.adjust($dark, $lightness: 20%);
+		}
+
+		.nav-link {
+			color: $light;
+			border: $border-width solid $dark;
+
+			&:hover {
+				color: $light;
+				background-color: #2e3650;
+			}
+		}
+	}
+
+	.nav-link {
+		font-size: $font-size-base;
+		vertical-align: middle;
+		padding: 0.55rem 0.75rem;
+		@include border-radius($border-radius);
+
+		&:focus-visible {
+			outline: none;
+			box-shadow: 0 0 0 0.1rem rgba(#ffffff, 0.5);
+		}
+	}
+
+	.sidebar-icon {
+		display: inline-block;
+		min-width: 22px;
+		margin-right: .5rem;
+		color: $white;
+	}
+}
+
+.sidebar-inner {
+	position: relative;
+}
+
+.sidebar-heading {
+	font-size: .75rem;
+	text-transform: uppercase;
+}
+
+// Obsah stránky začíná až za menu (jen na počítači, na mobilu je menu přes celou obrazovku).
+.content {
+	overflow: visible;
+	padding: 0 $spacer;
+
+	@include media-breakpoint-up(md) {
+		margin-left: 260px;
+	}
+}

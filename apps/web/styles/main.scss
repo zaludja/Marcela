@@ -16,21 +16,21 @@
 // Hlavní soubor stylů: jen importy, na pořadí záleží.
 // Relativní cesta k Bootstrapu, protože Turbopack v monorepu nenajde jeho vnitřní importy přes "bootstrap/scss/…".
 
-// 1. Funkce Bootstrapu, aby je mohly použít moje proměnné
+// Funkce Bootstrapu, aby je mohly použít moje proměnné
 @import "../../../node_modules/bootstrap/scss/functions";
 
-// 2. Moje proměnné, přepíšou výchozí hodnoty Bootstrapu
+// Moje proměnné, přepíšou výchozí hodnoty Bootstrapu
 @import "variables";
 
-// 3. Celý Bootstrap s mími proměnnými
+// Celý Bootstrap s mími proměnnými
 @import "../../../node_modules/bootstrap/scss/bootstrap";
 
-// 4. Moje mixiny, základ a pomocné třídy
+// Moje mixiny, základ a pomocné třídy
 @import "mixins";
 @import "reset";
 @import "utilities";
 
-// 5. Komponenty
+// Komponenty
 @import "components/typography";
 @import "components/buttons";
 @import "components/forms";
@@ -45,3 +45,6 @@
 @import "components/pagination";
 @import "components/breadcrumb";
 @import "components/avatars";
+
+// Rozložení stránky
+@import "layout/sidebar";
