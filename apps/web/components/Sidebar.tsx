@@ -24,7 +24,7 @@ const ADMIN_LINKS: MenuLink[] = [
 const isActive = (pathname: string, href: string) =>
   pathname === href || pathname.startsWith(`${href}/`);
 
-export default function Sidebar() {
+export default function Sidebar({ isAdmin }: { isAdmin: boolean }) {
   const pathname = usePathname();
   // Jen pro mobil: jestli je menu vysunuté. Na počítači je vidět vždy.
   const [show, setShow] = useState(false);
@@ -88,9 +88,14 @@ export default function Sidebar() {
 
           <nav aria-label="Hlavní menu">
             <ul className="nav flex-column">{renderLinks(MAIN_LINKS)}</ul>
-            <hr className="my-3" />
-            <h2 className="sidebar-heading text-white-50 px-3 mb-2">Administrace</h2>
-            <ul className="nav flex-column">{renderLinks(ADMIN_LINKS)}</ul>
+            {/* Jen pro přehlednost menu, stránky /admin chrání kontrola role na serveru. */}
+            {isAdmin && (
+              <>
+                <hr className="my-3" />
+                <h2 className="sidebar-heading text-white-50 px-3 mb-2">Administrace</h2>
+                <ul className="nav flex-column">{renderLinks(ADMIN_LINKS)}</ul>
+              </>
+            )}
           </nav>
         </div>
       </aside>

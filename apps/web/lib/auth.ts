@@ -2,6 +2,9 @@ import { account, db, session, user, verification } from "@pujcovna/db";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+import { cache } from "react";
 
 // Nastavení přihlášení. Tajný klíč a adresu si BetterAuth sám čte z BETTER_AUTH_SECRET a BETTER_AUTH_URL.
 export const auth = betterAuth({
@@ -24,3 +27,18 @@ export const auth = betterAuth({
   // Umožní nastavit přihlašovací cookie i ze server actions v Nextu.
   plugins: [nextCookies()],
 });
+
+// Přihlášený zaměstnanec, jinak přesměrování na přihlášení. Volám ji všude, kde se načítají nebo mění data.
+// cache: v rámci jednoho požadavku se session z databáze načte jen jednou.
+export const requireSession = cache(async () => {
+  const session = await auth.api.getSession({ headers: await headers() });
+  if (!session) redirect("/sign-in");
+  return session;
+});
+
+// Totéž, ale jen pro admina. Ostatní pošle na úvodní stránku.
+export async function requireAdmin() {
+  const session = await requireSession();
+  if (session.user.role !== "admin") redirect("/");
+  return session;
+}
