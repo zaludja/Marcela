@@ -25,3 +25,9 @@ export async function signIn(_prev: SignInState, formData: FormData): Promise<Si
 
   redirect("/");
 }
+
+// Odhlášení: BetterAuth smaže session v databázi i cookie, pak zpátky na přihlášení.
+export async function signOut() {
+  await auth.api.signOut({ headers: await headers() });
+  redirect("/sign-in");
+}

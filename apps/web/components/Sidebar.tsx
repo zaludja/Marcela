@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { signOut } from "@/app/sign-in/actions";
 
 type MenuLink = { title: string; href: string; icon: string };
 
@@ -24,7 +25,7 @@ const ADMIN_LINKS: MenuLink[] = [
 const isActive = (pathname: string, href: string) =>
   pathname === href || pathname.startsWith(`${href}/`);
 
-export default function Sidebar({ isAdmin }: { isAdmin: boolean }) {
+export default function Sidebar({ userName, isAdmin }: { userName: string; isAdmin: boolean }) {
   const pathname = usePathname();
   // Jen pro mobil: jestli je menu vysunuté. Na počítači je vidět vždy.
   const [show, setShow] = useState(false);
@@ -49,7 +50,7 @@ export default function Sidebar({ isAdmin }: { isAdmin: boolean }) {
 
   // Nadpis s logem vede na Přehled (/), samostatnou položku v menu Přehled nemá.
   const brand = (
-    <Link href="/"className="sidebar-brand d-flex align-items-center text-white text-decoration-none">
+    <Link href="/" className="sidebar-brand d-flex align-items-center text-white text-decoration-none">
       <Image src="/brand/logo.svg" alt="" width={28} height={40} className="me-2" />
       <span className="fs-5 fw-bold">Půjčovna zařízení</span>
     </Link>
@@ -73,7 +74,8 @@ export default function Sidebar({ isAdmin }: { isAdmin: boolean }) {
       </div>
 
       <aside id="sidebar" className={`sidebar collapse d-md-block bg-primary text-white ${show ? "show" : ""}`}>
-        <div className="sidebar-inner px-4 pt-3">
+        {/* Sloupec přes celou výšku, aby účet a odhlášení byly dole (mt-auto). */}
+        <div className="sidebar-inner d-flex flex-column min-vh-100 px-4 pt-3 pb-4">
           <div className="d-flex align-items-center justify-content-between pb-4">
             {brand}
             <button
@@ -97,6 +99,26 @@ export default function Sidebar({ isAdmin }: { isAdmin: boolean }) {
               </>
             )}
           </nav>
+
+          <div className="mt-auto">
+            <hr className="my-3" />
+            <div className="d-flex align-items-center px-3 mb-2">
+              <i className="bi bi-person-circle sidebar-icon fs-5" aria-hidden="true" />
+              <div>
+                <div className="fw-bold">{userName}</div>
+                <div className="small text-white-50">{isAdmin ? "Admin" : "Zaměstnanec"}</div>
+              </div>
+            </div>
+            {/* Obyčejný formulář: odhlášení funguje i bez JavaScriptu. */}
+            <form action={signOut} className="nav flex-column">
+              <div className="nav-item">
+                <button type="submit" className="nav-link w-100 text-start">
+                  <i className="bi bi-box-arrow-right sidebar-icon" aria-hidden="true" />
+                  <span className="sidebar-text">Odhlásit se</span>
+                </button>
+              </div>
+            </form>
+          </div>
         </div>
       </aside>
     </>

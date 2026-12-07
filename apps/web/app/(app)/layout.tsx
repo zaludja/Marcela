@@ -7,7 +7,7 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
 
   return (
     <>
-      <Sidebar isAdmin={session.user.role === "admin"} />
+      <Sidebar userName={session.user.name} isAdmin={session.user.role === "admin"} />
       <main className="content">{children}</main>
     </>
   );
