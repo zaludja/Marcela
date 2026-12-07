@@ -9,6 +9,7 @@
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
+    "@pujcovna/db": "*",
     "bootstrap": "^5.3.9",
     "bootstrap-icons": "^1.13.2",
     "next": "16.4.6",
