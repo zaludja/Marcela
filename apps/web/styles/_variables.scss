@@ -105,91 +105,29 @@ $lighten:       $gray-300;
 $soft:          $gray-200;
 $dark:          $dark;
 
-// Brands colors
-$facebook:      #3b5999;
-$twitter:       #1da1f2;
-$google:        #DB4337;
-$instagram:     #e4405f;
-$pinterest:     #bd081c;
-$youtube:       #cd201f;
-$slack:         #3aaf85;
-$dribbble:      #ea4c89;
-$github:        #222222;
-$dropbox:       #1E90FF;
-$twitch:        #4B367C;
-$paypal:        #ecb32c;
-$behance:       #0057ff;
-$reddit:        #E84422;
-
-// Brand colors
-$brand-colors: ();
-$brand-colors: map-merge((
-  "facebook":     $facebook,
-  "twitter":      $twitter,
-  "google":       $google,
-  "instagram":    $instagram,
-  "pinterest":    $pinterest,
-  "youtube":      $youtube,
-  "slack":        $slack,
-  "dribbble":     $dribbble,
-  "dropbox":      $dropbox,
-  "twitch":       $twitch,
-  "paypal":       $paypal,
-  "behance":      $behance,
-  "reddit" :      $reddit,  
-  "github":       $github
-), $brand-colors);
-
-// Theme colors
-$theme-colors: ();
-$theme-colors: map-merge((
-  "primary":       $primary,
-  "secondary":     $secondary,
-  "tertiary":      $tertiary,
-  "quaternary":    $quaternary,
-  "primary-app":   $primary-app,
-  "secondary-app": $secondary-app,
-  "light":         $light,
-  "lighten":       $lighten,
-  "success":       $success,
-  "info":         $info,
-  "warning":      $warning,
-  "danger":       $danger,
-  "white":        $white,
-  "gray":         $gray,
-  "indigo":       $indigo,
-  "dark":         $dark,
-  "soft":         $soft,
-  "black":        $black,
-  "blue":         $blue,
-  "pink":         $pink,
-  "cyan":         $cyan,
-  "purple":       $purple,
-  "soft-indigo":  $soft-indigo,
-  "soft-green":   $soft-green,
-  "gray-100":     $gray-100,
-  "gray-200":     $gray-200,
-  "gray-300":     $gray-300,
-  "gray-400":     $gray-400,
-  "gray-500":     $gray-500,
-  "gray-600":     $gray-600,
-  "gray-700":     $gray-700,
-  "gray-800":     $gray-800,
-  "facebook":     $facebook,
-  "twitter":      $twitter,
-  "google":       $google,
-  "instagram":    $instagram,
-  "pinterest":    $pinterest,
-  "youtube":      $youtube,
-  "slack":        $slack,
-  "dribbble":     $dribbble,
-  "dropbox":      $dropbox,
-  "twitch":       $twitch,
-  "paypal":       $paypal,
-  "behance":      $behance,
-  "reddit" :      $reddit,  
-  "github":       $github
-), $theme-colors);
+// Barvy, ze kterých Bootstrap generuje třídy (btn-*, bg-*, text-*, alert-*…), pro každou asi 20 tříd.
+// Z Voltu jsem nechal jen barvy pro aplikaci, barvy sociálních sítí a další zbytečně zvětšovaly CSS.
+$theme-colors: (
+  "primary":   $primary,
+  "secondary": $secondary,
+  "tertiary":  $tertiary,
+  "success":   $success,
+  "info":      $info,
+  "warning":   $warning,
+  "danger":    $danger,
+  "light":     $light,
+  "dark":      $dark,
+  "white":     $white,
+  "soft":      $soft,
+  "gray-100":  $gray-100,
+  "gray-200":  $gray-200,
+  "gray-300":  $gray-300,
+  "gray-400":  $gray-400,
+  "gray-500":  $gray-500,
+  "gray-600":  $gray-600,
+  "gray-700":  $gray-700,
+  "gray-800":  $gray-800
+);
 
 
 // Set a specific jump point for requesting color jumps
