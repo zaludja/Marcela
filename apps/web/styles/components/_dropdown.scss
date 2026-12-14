@@ -100,3 +100,9 @@
         right: 0 !important;
     } 
 }
+
+// Plynulé zobrazení otevřeného menu (z Voltu, nefunkční řádky jsem vynechal).
+@keyframes show-dropdown {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

@@ -22,12 +22,11 @@
 // Moje proměnné, přepíšou výchozí hodnoty Bootstrapu
 @import "variables";
 
-// Celý Bootstrap s mími proměnnými
+// Celý Bootstrap s mými proměnnými
 @import "../../../node_modules/bootstrap/scss/bootstrap";
 
-// Moje mixiny, základ a pomocné třídy
+// Moje mixiny a pomocné třídy (reset dělá Bootstrap sám)
 @import "mixins";
-@import "reset";
 @import "utilities";
 
 // Komponenty
@@ -43,8 +42,6 @@
 @import "components/modal";
 @import "components/list-group";
 @import "components/pagination";
-@import "components/breadcrumb";
-@import "components/avatars";
 
 // Rozložení stránky
 @import "layout/sidebar";

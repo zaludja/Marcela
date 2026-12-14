@@ -717,7 +717,7 @@ $form-text-color:                       $text-muted;
 $form-label-margin-bottom:              .5rem;
 $form-label-font-size:                  null;
 $form-label-font-style:                 null;
-$form-label-font-weight:                null;
+$form-label-font-weight:                $font-weight-bold; // tučné popisky formulářů jako ve Voltu
 $form-label-color:                      null;
 
 $input-padding-y:                       $input-btn-padding-y;
