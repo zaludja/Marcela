@@ -310,7 +310,7 @@ $negative-spacers: if($enable-negative-margins, negativify-map($spacers), null);
 //
 // Settings for the `<body>` element.
 
-$body-bg:                   $soft;
+$body-bg:                   $gray-400; // o odstín tmavší než ve Voltu, aby bílé karty nesplývaly s pozadím
 $body-color:                $gray-900;
 $body-text-align:           null;
 
@@ -618,9 +618,9 @@ $table-bg-level:              -9;
 
 $table-head-spacer-y:         .75rem;
 $table-head-spacer-x:         1rem;
-$table-head-font-size:        .75rem;
+$table-head-font-size:        .875rem; // Volt měl .75rem, bylo to moc malé
 $table-head-text-transform:   uppercase;
-$table-body-font-size:        $font-size-sm;
+$table-body-font-size:        $font-size-base; // Volt měl menší písmo než zbytek stránky
 
 $table-variants: (
   "primary":    $primary,

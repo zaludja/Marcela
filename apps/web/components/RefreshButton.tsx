@@ -15,7 +15,12 @@ export default function RefreshButton() {
       disabled={pending}
       onClick={() => startTransition(() => router.refresh())}
     >
-      <i className="bi bi-arrow-clockwise me-1" aria-hidden="true" />
+      {/* Během načítání se místo ikony točí kolečko (spinner z Bootstrapu), ať je vidět, že se něco děje. */}
+      {pending ? (
+        <span className="spinner-border spinner-border-sm me-1" aria-hidden="true" />
+      ) : (
+        <i className="bi bi-arrow-clockwise me-1" aria-hidden="true" />
+      )}
       {pending ? "Obnovuji…" : "Obnovit"}
     </button>
   );
