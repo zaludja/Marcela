@@ -24,6 +24,8 @@ export const auth = betterAuth({
       role: { type: ["admin", "employee"], input: false, defaultValue: "employee" },
     },
   },
+  // Id jsou UUID. BetterAuth je neposílá, vytvoří je databáze výchozí hodnotou gen_random_uuid().
+  advanced: { database: { generateId: "uuid" } },
   // Umožní nastavit přihlašovací cookie i ze server actions v Nextu.
   plugins: [nextCookies()],
 });

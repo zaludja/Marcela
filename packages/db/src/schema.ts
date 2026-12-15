@@ -1,4 +1,4 @@
-import { pgTable, unique, check, text, boolean, timestamp, index, foreignKey, integer, date, pgEnum } from "drizzle-orm/pg-core"
+import { pgTable, unique, check, text, boolean, timestamp, index, foreignKey, integer, date, pgEnum, uuid } from "drizzle-orm/pg-core"
 import { sql } from "drizzle-orm"
 
 // Vygenerováno z databáze příkazem `npm run db:pull`, pak jsem upravil časy na Date, $onUpdate a enableRLS.
@@ -12,7 +12,7 @@ export const syncTrigger = pgEnum("sync_trigger", ['manual', 'scheduled'])
 
 
 export const user = pgTable("user", {
-	id: text().primaryKey().notNull(),
+	id: uuid().defaultRandom().primaryKey(), // UUID vygeneruje databáze (gen_random_uuid)
 	name: text().notNull(),
 	email: text().notNull(),
 	emailVerified: boolean("email_verified").default(false).notNull(),
@@ -28,8 +28,8 @@ export const user = pgTable("user", {
 ]).enableRLS();
 
 export const session = pgTable("session", {
-	id: text().primaryKey().notNull(),
-	userId: text("user_id").notNull(),
+	id: uuid().defaultRandom().primaryKey(), // UUID vygeneruje databáze (gen_random_uuid)
+	userId: uuid("user_id").notNull(),
 	token: text().notNull(),
 	expiresAt: timestamp("expires_at").notNull(),
 	ipAddress: text("ip_address"),
@@ -37,7 +37,7 @@ export const session = pgTable("session", {
 	createdAt: timestamp("created_at").defaultNow().notNull(),
 	updatedAt: timestamp("updated_at").defaultNow().notNull(),
 }, (table) => [
-	index("session_user_id_idx").using("btree", table.userId.asc().nullsLast().op("text_ops")),
+	index("session_user_id_idx").using("btree", table.userId.asc().nullsLast().op("uuid_ops")),
 	foreignKey({
 			columns: [table.userId],
 			foreignColumns: [user.id],
@@ -47,8 +47,8 @@ export const session = pgTable("session", {
 ]).enableRLS();
 
 export const account = pgTable("account", {
-	id: text().primaryKey().notNull(),
-	userId: text("user_id").notNull(),
+	id: uuid().defaultRandom().primaryKey(), // UUID vygeneruje databáze (gen_random_uuid)
+	userId: uuid("user_id").notNull(),
 	accountId: text("account_id").notNull(),
 	providerId: text("provider_id").notNull(),
 	password: text(),
@@ -61,7 +61,7 @@ export const account = pgTable("account", {
 	createdAt: timestamp("created_at").defaultNow().notNull(),
 	updatedAt: timestamp("updated_at").defaultNow().notNull(),
 }, (table) => [
-	index("account_user_id_idx").using("btree", table.userId.asc().nullsLast().op("text_ops")),
+	index("account_user_id_idx").using("btree", table.userId.asc().nullsLast().op("uuid_ops")),
 	foreignKey({
 			columns: [table.userId],
 			foreignColumns: [user.id],
@@ -70,7 +70,7 @@ export const account = pgTable("account", {
 ]).enableRLS();
 
 export const verification = pgTable("verification", {
-	id: text().primaryKey().notNull(),
+	id: uuid().defaultRandom().primaryKey(), // UUID vygeneruje databáze (gen_random_uuid)
 	identifier: text().notNull(),
 	value: text().notNull(),
 	expiresAt: timestamp("expires_at").notNull(),
@@ -112,12 +112,12 @@ export const device = pgTable("device", {
 export const borrowing = pgTable("borrowing", {
 	id: integer().primaryKey().generatedAlwaysAsIdentity({ name: "borrowing_id_seq", startWith: 1, increment: 1, minValue: 1, maxValue: 2147483647, cache: 1 }),
 	deviceId: integer("device_id").notNull(),
-	userId: text("user_id").notNull(),
+	userId: uuid("user_id").notNull(),
 	startDate: date("start_date").notNull(),
 	endDate: date("end_date").notNull(),
 	status: borrowingStatus().default('active').notNull(),
 	returnedAt: timestamp("returned_at"),
-	confirmedBy: text("confirmed_by"),
+	confirmedBy: uuid("confirmed_by"),
 	cancelReason: text("cancel_reason"), // důvod, když rezervaci zruší admin (posílá se zaměstnanci e-mailem)
 	externalId: text("external_id"),
 	syncedAt: timestamp("synced_at"),
@@ -125,7 +125,7 @@ export const borrowing = pgTable("borrowing", {
 	updatedAt: timestamp("updated_at").defaultNow().notNull().$onUpdate(() => new Date()),
 }, (table) => [
 	index("borrowing_device_status_idx").using("btree", table.deviceId.asc().nullsLast().op("int4_ops"), table.status.asc().nullsLast().op("enum_ops")),
-	index("borrowing_user_idx").using("btree", table.userId.asc().nullsLast().op("text_ops")),
+	index("borrowing_user_idx").using("btree", table.userId.asc().nullsLast().op("uuid_ops")),
 	foreignKey({
 			columns: [table.confirmedBy],
 			foreignColumns: [user.id],
@@ -146,7 +146,7 @@ export const borrowing = pgTable("borrowing", {
 
 export const purchaseRequest = pgTable("purchase_request", {
 	id: integer().primaryKey().generatedAlwaysAsIdentity({ name: "purchase_request_id_seq", startWith: 1, increment: 1, minValue: 1, maxValue: 2147483647, cache: 1 }),
-	userId: text("user_id").notNull(),
+	userId: uuid("user_id").notNull(),
 	title: text().notNull(),
 	description: text(),
 	url: text(),
@@ -155,7 +155,7 @@ export const purchaseRequest = pgTable("purchase_request", {
 	createdAt: timestamp("created_at").defaultNow().notNull(),
 	resolvedAt: timestamp("resolved_at"),
 }, (table) => [
-	index("purchase_request_user_idx").using("btree", table.userId.asc().nullsLast().op("text_ops")),
+	index("purchase_request_user_idx").using("btree", table.userId.asc().nullsLast().op("uuid_ops")),
 	foreignKey({
 			columns: [table.userId],
 			foreignColumns: [user.id],

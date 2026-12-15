@@ -57,7 +57,7 @@ async function seedAccounts(password: string) {
     await db.transaction(async (tx) => {
       const [created] = await tx
         .insert(user)
-        .values({ id: crypto.randomUUID(), ...data })
+        .values(data) // id (UUID) vytvoří databáze
         .onConflictDoNothing({ target: user.email })
         .returning({ id: user.id });
 
@@ -68,7 +68,6 @@ async function seedAccounts(password: string) {
 
       // Účet s heslem zapisuji stejně jako BetterAuth: providerId "credential", accountId = id zaměstnance.
       await tx.insert(account).values({
-        id: crypto.randomUUID(),
         userId: created.id,
         accountId: created.id,
         providerId: "credential",
