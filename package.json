@@ -10,6 +10,8 @@
     "lint": "eslint .",
     "typecheck": "npm run typecheck -w apps/web",
     "db:pull": "npm run db:pull -w packages/db",
+    "db:generate": "npm run db:generate -w packages/db --",
+    "db:migrate": "npm run db:migrate -w packages/db",
     "db:seed": "npm run db:seed -w apps/web"
   },
   "devDependencies": {
