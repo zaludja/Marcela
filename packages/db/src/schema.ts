@@ -18,7 +18,6 @@ export const user = pgTable("user", {
 	emailVerified: boolean("email_verified").default(false).notNull(),
 	image: text(),
 	role: text().default('employee').notNull(),
-	lastActiveAt: timestamp("last_active_at"),
 	externalId: text("external_id"),
 	syncedAt: timestamp("synced_at"),
 	createdAt: timestamp("created_at").defaultNow().notNull(),
