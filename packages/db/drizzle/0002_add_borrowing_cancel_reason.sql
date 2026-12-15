@@ -1,0 +1,1 @@
+ALTER TABLE "borrowing" ADD COLUMN "cancel_reason" text;

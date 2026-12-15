@@ -118,6 +118,7 @@ export const borrowing = pgTable("borrowing", {
 	status: borrowingStatus().default('active').notNull(),
 	returnedAt: timestamp("returned_at"),
 	confirmedBy: text("confirmed_by"),
+	cancelReason: text("cancel_reason"), // důvod, když rezervaci zruší admin (posílá se zaměstnanci e-mailem)
 	externalId: text("external_id"),
 	syncedAt: timestamp("synced_at"),
 	createdAt: timestamp("created_at").defaultNow().notNull(),
