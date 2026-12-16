@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createBorrowingSchema } from "@pujcovna/shared";
+import { createBorrowingSchema, isOverlapError } from "@pujcovna/shared";
 
 // Pevný „dnešek“, aby testy dopadly stejně v kterýkoli den.
 const schema = createBorrowingSchema("2026-12-15");
@@ -54,5 +54,20 @@ describe("formulář rezervace", () => {
     for (const deviceId of ["abc", "0", "-3", "1.5"]) {
       expect(errorsOf({ deviceId, startDate: "2026-12-15", endDate: "2026-12-16" })).toHaveProperty("deviceId");
     }
+  });
+});
+
+describe("chyba překryvu termínů z databáze", () => {
+  // Napodobím chybu tak, jak ji vyhodí Drizzle: obal s původní chybou Postgresu v cause.
+  const dbError = (code: string) => new Error("Failed query: insert into borrowing …", { cause: { code } });
+
+  it("pozná překryv termínů (kód 23P01)", () => {
+    expect(isOverlapError(dbError("23P01"))).toBe(true);
+  });
+
+  it("jinou chybu databáze za překryv nepovažuje", () => {
+    expect(isOverlapError(dbError("23505"))).toBe(false); // porušení unique
+    expect(isOverlapError(new Error("bez příčiny"))).toBe(false);
+    expect(isOverlapError("není to chyba")).toBe(false);
   });
 });

@@ -4,8 +4,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireSession } from "@/lib/auth";
 import { BORROWING_STATUS, DEVICE_STATUS, formatDate, todayInPrague } from "@/lib/format";
+import ReserveForm from "./ReserveForm";
 
-// Detail zařízení: informace a obsazené termíny. Formulář na půjčení přibude v dalším kroku.
+// Detail zařízení: informace, formulář rezervace a obsazené termíny.
 export default async function DeviceDetailPage({ params }: PageProps<"/devices/[id]">) {
   const session = await requireSession();
   const isAdmin = session.user.role === "admin";
@@ -28,6 +29,8 @@ export default async function DeviceDetailPage({ params }: PageProps<"/devices/[
     .where(eq(device.id, id));
   if (!item) notFound();
 
+  const today = todayInPrague();
+
   // Rezervace a běžící výpůjčky, které ještě neskončily, od nejbližší.
   const terms = await db
     .select({
@@ -43,7 +46,7 @@ export default async function DeviceDetailPage({ params }: PageProps<"/devices/[
       and(
         eq(borrowing.deviceId, id),
         inArray(borrowing.status, ["reserved", "active"]),
-        gte(borrowing.endDate, todayInPrague()),
+        gte(borrowing.endDate, today),
       ),
     )
     .orderBy(asc(borrowing.startDate));
@@ -59,8 +62,8 @@ export default async function DeviceDetailPage({ params }: PageProps<"/devices/[
       </div>
 
       <div className="row g-4 mb-4">
-        <div className="col-lg-5">
-          <div className="card border-light shadow-sm h-100">
+        <div className="col-lg-5 d-flex flex-column gap-4">
+          <div className="card border-light shadow-sm">
             <div className="card-body">
               <h2 className="h5 mb-3">Informace</h2>
               <dl className="row mb-0">
@@ -84,6 +87,17 @@ export default async function DeviceDetailPage({ params }: PageProps<"/devices/[
                   </>
                 )}
               </dl>
+            </div>
+          </div>
+
+          <div className="card border-light shadow-sm">
+            <div className="card-body">
+              <h2 className="h5 mb-3">Rezervovat</h2>
+              {item.status === "unavailable" ? (
+                <p className="text-gray-600 mb-0">Zařízení je teď nedostupné, nejde rezervovat.</p>
+              ) : (
+                <ReserveForm deviceId={id} today={today} />
+              )}
             </div>
           </div>
         </div>

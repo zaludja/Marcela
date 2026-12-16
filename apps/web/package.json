@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@pujcovna/db": "*",
+    "@pujcovna/shared": "*",
     "better-auth": "^1.7.30",
     "bootstrap": "^5.3.9",
     "bootstrap-icons": "^1.13.2",

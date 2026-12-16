@@ -20,3 +20,12 @@ export const createBorrowingSchema = (today: string) =>
     });
 
 export type BorrowingInput = z.infer<ReturnType<typeof createBorrowingSchema>>;
+
+// Pozná chybu, kdy databáze odmítla rezervaci kvůli překryvu termínů (pravidlo borrowing_no_overlap).
+// Postgres pro porušení exclusion constraintu vrací kód 23P01. Drizzle původní chybu ukládá do error.cause.
+export const isOverlapError = (error: unknown) =>
+  error instanceof Error &&
+  typeof error.cause === "object" &&
+  error.cause !== null &&
+  "code" in error.cause &&
+  error.cause.code === "23P01";
