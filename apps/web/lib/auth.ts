@@ -9,11 +9,8 @@ import { cache } from "react";
 // Nastavení přihlášení. Tajný klíč a adresu si BetterAuth sám čte z BETTER_AUTH_SECRET a BETTER_AUTH_URL.
 export const auth = betterAuth({
   database: drizzleAdapter(db, { provider: "pg", schema: { user, session, account, verification } }),
-  emailAndPassword: {
-    enabled: true,
-    // Účty zakládám seedem (a později admin), registrace zvenku není.
-    disableSignUp: true,
-  },
+  // Přihlášení i registrace e-mailem a heslem. Nový účet je vždy zaměstnanec (roli nejde poslat, viz níže).
+  emailAndPassword: { enabled: true },
   session: {
     // Dlouhodobé přihlášení: 30 dní, při používání se prodlužuje.
     expiresIn: 60 * 60 * 24 * 30,
@@ -26,7 +23,7 @@ export const auth = betterAuth({
   },
   // Id jsou UUID. BetterAuth je neposílá, vytvoří je databáze výchozí hodnotou gen_random_uuid().
   advanced: { database: { generateId: "uuid" } },
-  // Umožní nastavit přihlašovací cookie i ze server actions v Nextu.
+  // Cookie, které BetterAuth vytvoří při volání z server action (přihlášení, odhlášení), předá prohlížeči přes Next.
   plugins: [nextCookies()],
 });
 

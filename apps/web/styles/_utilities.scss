@@ -10,12 +10,3 @@
 .fmxw-500 {
   max-width: 500px !important;
 }
-
-// Ikona se posune o 3 px doleva, když je myš nad rodičem s .animate-hover (šipka na tlačítku stránky 404).
-.animate-left-3 {
-  transition: $transition-base;
-
-  .animate-hover:hover & {
-    transform: translateX(-3px);
-  }
-}

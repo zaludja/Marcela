@@ -13,7 +13,7 @@ export const DEVICE_STATUS: Record<DeviceStatus, { label: string; color: string 
 
 export const BORROWING_STATUS: Record<BorrowingStatus, { label: string; color: string }> = {
   reserved: { label: "Rezervace", color: "warning" },
-  active: { label: "Výpůjčka", color: "info" },
+  active: { label: "Vypůjčeno", color: "info" },
   returned: { label: "Vráceno", color: "success" },
   cancelled: { label: "Zrušeno", color: "gray-500" },
 };

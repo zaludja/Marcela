@@ -15,11 +15,12 @@ export default function NotFound() {
           Stránka <span className="fw-bolder">nenalezena</span>
         </h1>
         <p className="lead my-4">Tahle stránka neexistuje. Možná jste přišli přes starý nebo špatný odkaz.</p>
-        <Link href="/" className="btn btn-primary animate-hover">
-          <i className="bi bi-chevron-left animate-left-3 me-2" aria-hidden="true" />
+        <Link href="/" className="btn btn-primary">
+          <i className="bi bi-chevron-left me-2" aria-hidden="true" />
           Zpět na úvod
         </Link>
       </div>
     </main>
   );
 }
+
